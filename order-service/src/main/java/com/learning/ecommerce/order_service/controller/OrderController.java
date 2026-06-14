@@ -17,6 +17,12 @@ public class OrderController {
 
     private final OrderService orderService;
 
+    @GetMapping("/hello")
+    public String sayHello(){
+        return "Hello From Order";
+    }
+
+
     @GetMapping
     public ResponseEntity<List<OrderRequestDTO>> getAllOrders(){
         return ResponseEntity.ok(orderService.getAllOrders());
