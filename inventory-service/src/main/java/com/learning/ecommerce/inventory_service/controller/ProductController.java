@@ -1,5 +1,6 @@
 package com.learning.ecommerce.inventory_service.controller;
 
+import com.learning.ecommerce.inventory_service.client.OrderClient;
 import com.learning.ecommerce.inventory_service.dto.ProductDTO;
 import com.learning.ecommerce.inventory_service.service.ProductService;
 
@@ -23,19 +24,23 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
-    private final RestClient restClient;
-    private final DiscoveryClient discoveryCLient;
+//    private final RestClient restClient;
+//    private final DiscoveryClient discoveryCLient;
 
-    @GetMapping("fetchHello")
+    private final OrderClient orderClient;
+
+    @GetMapping("/fetchHello")
     public String sayHello(){
-        ServiceInstance orderService= discoveryCLient.getInstances("order-service").stream().findFirst().orElseThrow();
-        log.info("order service found {}",orderService);
-        log.info("uri is {}",orderService.getUri());
-        return restClient
-                        .get()
-                        .uri(orderService.getUri()+"/api/v1/hello")
-                        .retrieve()
-                        .body(String.class);
+//        ServiceInstance orderService= discoveryCLient.getInstances("order-service").stream().findFirst().orElseThrow();
+//        log.info("order service found {}",orderService);
+//        log.info("uri is {}",orderService.getUri());
+//        return restClient
+//                        .get()
+//                        .uri(orderService.getUri()+"/hello")
+//                        .retrieve()
+//                        .body(String.class);
+
+        return orderClient.halloFromOrderClient();
     }
 
     @GetMapping

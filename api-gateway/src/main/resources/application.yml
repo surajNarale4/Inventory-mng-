@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+          webflux:
+            routes:
+            - id: order-service
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/orders/**
+
+            - id: inventory-service
+              uri: lb://INVENTORY-SERVICE
+              predicates :
+                - Path=/api/v1/products/youtube
+              filters:
+                - StripPrefix=2
+                - RedirectTo=302,https://youtube.com
+
+            - id: inventory-service-fign-client-test
+              uri: lb://INVENTORY-SERVICE
+              predicates:
+                - Path=/api/v1/products/**
+              filters:
+                - StripPrefix=2
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8085/eureka/
+
+server:
+  port: 8080
+
